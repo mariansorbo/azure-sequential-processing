@@ -1,0 +1,61 @@
+Hi Mariano!
+
+Excellent progress! I've successfully deployed the Azure Functions to the Function App. Phase 3 is now complete! 🎉
+
+**Phase 3 Complete: Azure Functions Deployment**
+
+✅ **Functions Deployed (2):**
+
+1. **func_blob_trigger_upload**
+   - Triggers when .pbit files are uploaded to pbits-in/{userId}/{fileName}
+   - Creates job messages and sends to pbits-to-process queue
+   - Status: Enabled and running
+
+2. **func_queue_trigger_process**
+   - Processes job completion events from processing-events queue
+   - Tracks user state and triggers merges when appropriate
+   - Status: Enabled and running
+
+✅ **Application Settings Configured (10):**
+   - AzureWebJobsStorage (connection string)
+   - All container names (5)
+   - All queue names (4)
+
+✅ **Deployment Details:**
+   - Deployment ID: e6c2c5a7-905b-4048-a702-726d99f58eb0
+   - Duration: 19 seconds
+   - Status: Complete
+   - Method: Automated script via Azure Cloud Shell
+
+**Verification:**
+You can verify the functions in Azure Portal:
+https://portal.azure.com → Resource Groups → procesadora_group → procesadora-functions → Functions
+
+Both functions should show as "Enabled" with Python runtime.
+
+**Next Steps - Phase 4: VM Runner Implementation**
+
+Now I'll work on implementing the VM Runner that will:
+1. Poll the pbits-to-process and merges-to-run queues
+2. Download .pbit files from blob storage
+3. Execute the PowerShell DMV extraction script
+4. Upload results to blob storage
+5. Send completion events to processing-events queue
+6. Handle merge operations
+
+This phase will take approximately 4-6 hours. I'll keep you updated on the progress.
+
+**Overall Progress:**
+✅ Phase 1: Code Structure (100%)
+✅ Phase 2: Azure Infrastructure (100%)
+✅ Phase 3: Azure Functions Deployment (100%)
+🔄 Phase 4: VM Runner Implementation (Starting now)
+⏳ Phase 5: Testing
+⏳ Phase 6: Documentation
+⏳ Phase 7: Delivery
+
+Let me know if you have any questions or if you'd like to review anything before I proceed with Phase 4!
+
+Best regards,
+Cauã
+

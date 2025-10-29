@@ -1,0 +1,121 @@
+Hi Mariano!
+
+Great progress! I've successfully completed Phase 4 - VM Runner Implementation! 🎉
+
+**Phase 4 Complete: VM Runner Implementation**
+
+✅ **VM Runner Fully Implemented:**
+
+The VM Runner (`vm-runner/runner.py`) is now complete with all functionality:
+
+**Core Features:**
+1. **Queue Polling with Priority**
+   - Priority 1: merges-to-run queue (checked first)
+   - Priority 2: pbits-to-process queue (checked only if no merge job)
+   - Sequential processing (one job at a time)
+
+2. **Job Processing**
+   - Downloads .pbit files from blob storage
+   - Executes MASTER-DMV-EXTRACTION.ps1 (v2.4)
+   - Uploads results (Excel + logs) to blob storage
+   - Sends job-start and job-done events
+
+3. **Merge Operations**
+   - Downloads all Excel files for a user
+   - Executes Python merge script
+   - Uploads merged file to results-unified
+   - Sends merge-start and merge-done events
+
+4. **Retry Policy**
+   - Max 5 attempts with exponential backoff
+   - Backoff: 2^DequeueCount seconds (2s, 4s, 8s, 16s)
+   - After max retries: sends to manual-review queue
+
+5. **Error Handling**
+   - Fatal error detection (file not found, invalid format, auth errors)
+   - Fatal errors sent to manual-review immediately (no retries)
+   - Comprehensive logging for all operations
+
+✅ **Functions Implemented (14 total):**
+
+**Helper Functions (6):**
+- download_blob() - Download blobs from Azure Storage
+- upload_to_blob() - Upload files to Azure Blob Storage
+- execute_powershell_script() - Execute DMV extraction (10-min timeout)
+- execute_merge_script() - Execute Python merge (5-min timeout)
+- download_user_excel_files() - Download all Excel files for a user
+- cleanup_temp_dir() - Clean up temporary directories
+
+**Job Processing (2):**
+- process_pbit_job() - Process .pbit files
+- process_merge_job() - Process merge operations
+
+**Retry Logic (3):**
+- process_job_with_retry() - Retry policy with exponential backoff
+- is_fatal_error() - Detect fatal errors
+- send_to_manual_review() - Send failed jobs to manual review
+
+**Main Loop (1):**
+- main() - Queue polling and job orchestration
+
+✅ **Documentation Created:**
+
+Created comprehensive guide: `docs/PHASE-4-VM-RUNNER-GUIDE.md`
+- Installation & setup instructions
+- Environment variable configuration
+- Running the VM Runner
+- Testing procedures
+- Troubleshooting guide
+- Monitoring guidelines
+
+**Code Statistics:**
+- Total Lines: ~700 lines
+- Functions: 14 functions
+- All code in English with proper naming conventions
+
+**Overall Progress:**
+✅ Phase 1: Code Structure (100%)
+✅ Phase 2: Azure Infrastructure (100%)
+✅ Phase 3: Azure Functions Deployment (100%)
+✅ Phase 4: VM Runner Implementation (100%)
+⏳ Phase 5: Testing (Starting next)
+⏳ Phase 6: Documentation
+⏳ Phase 7: Delivery
+
+**Progress: 65% Complete**
+
+**Next Steps - Phase 5: Testing**
+
+Now I'll proceed with testing the complete pipeline:
+
+1. **Setup Test Environment**
+   - Install Python dependencies on VM
+   - Configure environment variables
+   - Verify PowerShell 7+ and DAX Studio
+
+2. **Test Scenarios**
+   - Single .pbit file processing
+   - Merge operation (5 files)
+   - Retry policy (intentional failures)
+   - Fatal error handling
+   - End-to-end testing with real .pbit files
+
+3. **Verification**
+   - Check all blobs are created correctly
+   - Verify queue messages
+   - Check logs in Azure Portal
+   - Validate Excel outputs
+
+This phase will take approximately 1-2 days. I'll need access to the VM to run the tests and verify everything works correctly.
+
+**Questions:**
+
+1. Do you have a test .pbit file I can use for testing?
+2. Is the VM still accessible with the same RDP credentials?
+3. Would you like me to proceed with testing now, or would you prefer to review the code first?
+
+Let me know and I'll continue with Phase 5!
+
+Best regards,
+Cauã
+

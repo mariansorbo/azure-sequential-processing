@@ -1,0 +1,20 @@
+{
+  "scriptFile": "__init__.py",
+  "bindings": [
+    {
+      "name": "msg",
+      "type": "queueTrigger",
+      "direction": "in",
+      "queueName": "processing-events",
+      "connection": "AzureWebJobsStorage"
+    },
+    {
+      "name": "mergeMsg",
+      "type": "queue",
+      "direction": "out",
+      "queueName": "merges-to-run",
+      "connection": "AzureWebJobsStorage"
+    }
+  ]
+}
+

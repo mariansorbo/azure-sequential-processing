@@ -1,0 +1,88 @@
+# Azure Sequential Processing Project
+
+## Ignore files
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git
+.mypy_cache
+.pytest_cache
+.hypothesis
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Azure Functions
+bin/
+obj/
+appsettings.json
+local.settings.json
+.vscode/
+
+# Deployment files
+functions-deploy/
+functions.zip
+functions-v2.zip
+functions-updated.zip
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.production
+azure-config.env
+
+# Node modules (if any)
+node_modules/
+
+# Azure CLI
+.azure/
+
+# PowerShell
+*.ps1.bak
+
+# Excel files (if they contain sensitive data)
+*.xlsx
+*.xls
+*.pbit
+
+# Test outputs
+test-output/
+results/

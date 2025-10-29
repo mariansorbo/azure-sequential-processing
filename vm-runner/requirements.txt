@@ -1,0 +1,18 @@
+# Azure Sequential Processing - VM Runner Dependencies
+# =====================================================
+# Python dependencies for the VM Runner component
+
+# Azure Storage SDK
+azure-storage-queue==12.8.0
+azure-storage-blob==12.19.0
+azure-core==1.29.5
+
+# Excel file processing
+pandas==2.1.3
+openpyxl==3.1.2
+xlrd==2.0.1
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
